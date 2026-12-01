@@ -1,9 +1,10 @@
+package Model;
 
 import java.awt.*;
 
 // CLASS DEFINITION:
-//Vehicle contains the actual car behaviour.
-public abstract class Vehicle implements Movable{
+//Model.Vehicle contains the actual car behaviour.
+public abstract class Vehicle implements Movable {
 //--------------------------------------------------------------------
 
     // FIELDS:
@@ -161,7 +162,7 @@ public abstract class Vehicle implements Movable{
         decrementSpeed(amount);
     }
 
-    // NEW: private helper. Only Vehicle uses it, so outsiders never see it.
+    // NEW: private helper. Only Model.Vehicle uses it, so outsiders never see it.
     // Allowed means 0 <= amount <= 1. Anything else is rejected with an exception.
     // Writing !(allowed) also catches NaN ("not a number"), which a plain
     // "amount < 0 || amount > 1" check would let through.
