@@ -1,16 +1,20 @@
+import javax.imageio.ImageIO;
 import java.awt.*;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.ArrayList;
 
-public abstract class
-
-Car implements Moveable{
+public abstract class Car implements Moveable, CarObservable {
     protected int nrDoors;
     protected double enginePower;
     protected double currentSpeed;
     protected Color color;
     protected String modelName;
-    private double x;
-    private double y;
+    protected double x;
+    protected double y;
     private Direction direction;
+    private final ArrayList<CarObserver> observers = new ArrayList<>();
+    private Image image;
 
     public enum Direction {
         NORTH, EAST, SOUTH, WEST
@@ -68,7 +72,23 @@ Car implements Moveable{
     public Direction getDirection() {
         return direction;
     }
+    //load only one time of the files in pics
+    public Image getImage() {
+        if (image == null){
+            try (InputStream in = Car.class.getResourceAsStream("pics/" + modelName + ".jpg")) {
+                if (in != null) {
+                    image = ImageIO.read(in);
 
+                }
+            }
+            catch (
+                    IOException e
+            ){
+                e.printStackTrace();
+            }
+        }
+        return image;
+    }
     // Since Saab and Volvo have different bodies of speedFactor, Abstract methods
     // to be implemented by subclasses
     protected abstract double speedFactor();
@@ -107,6 +127,7 @@ Car implements Moveable{
     public void setPosition(double x, double y){
         this.x = x;
         this.y = y;
+        notifyObservers();
     }
 
     // Movement (moveable interface)
@@ -121,7 +142,7 @@ Car implements Moveable{
         } else if (direction == Direction.WEST) {
             x -= currentSpeed;
         }
-
+        notifyObservers();
     }
 
     @Override
@@ -150,5 +171,22 @@ Car implements Moveable{
             direction = Direction.NORTH;
         }
 
+    }
+
+    @Override
+    public void addObserver(CarObserver o) {
+        observers.add(o);
+    }
+
+    @Override
+    public void removeObserver(CarObserver o){
+        observers.remove(o);
+    }
+
+    @Override
+    public void notifyObservers(){
+        for (CarObserver o : observers) {
+            o.update();
+        }
     }
 }
