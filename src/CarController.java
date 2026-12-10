@@ -67,8 +67,8 @@ public class CarController implements CarControlListener {
     @Override
     public void onTurboOn() {
         for (Car car: cars) {
-            if (car instanceof Saab95 saab) {
-                saab.setTurboOn();
+            if (car instanceof Turbo t) {
+                t.setTurboOn();
             }
         }
 
@@ -77,8 +77,8 @@ public class CarController implements CarControlListener {
     @Override
     public void onTurboOff() {
         for (Car car: cars) {
-            if (car instanceof Saab95 saab) {
-                saab.setTurboOff();
+            if (car instanceof Turbo t) {
+                t.setTurboOff();
             }
         }
 
