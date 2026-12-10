@@ -40,20 +40,33 @@ public class CarController {
 
                     int x = (int) Math.round(car.getX());
                     int y = (int) Math.round(car.getY());
-                    if (car.getDirection() == Direction.SOUTH && car.getY() <= 0) {
+                    if (car.getDirection() == Direction.SOUTH && car.getY() <= 30) {
                         car.stopEngine();
                         car.turnLeft();
                         car.turnLeft();
                         car.startEngine();
 
                     }
-                    if (car.getDirection() == Direction.NORTH && car.getY() >= 560) {
+                    if (car.getDirection() == Direction.NORTH && car.getY() >= 700) {
 
                         car.stopEngine();
                         car.turnLeft();
                         car.turnLeft();
                         car.startEngine();
 
+                    }
+                    if (car.getDirection() == Direction.WEST && car.getX() <= 0) {
+                        car.stopEngine();
+                        car.turnLeft();
+                        car.turnLeft();
+                        car.startEngine();
+                    }
+
+                    if (car.getDirection() == Direction.EAST && car.getX() >= 700) {
+                        car.stopEngine();
+                        car.turnLeft();
+                        car.turnLeft();
+                        car.startEngine();
                     }
 
                     car.move();
@@ -66,34 +79,52 @@ public class CarController {
             }
         }
 
-        void gas(int amount) {
-            // TODO adapt to your needs
-            double gas = ((double) amount) / 100;
-            for (Car car : cars) {
-                car.gas(gas);
-            }
 
-        }
+    }
 
-
-        void brake(int amount) {
-            // TODO adapt to your needs
-            double brake = ((double) amount) / 100;
-            for (Car car : cars) {
-                car.brake(brake);
-            }
-        }
-    }void gas(int amount) {
+    void gas(int amount) {
+        // TODO adapt to your needs
         double gas = ((double) amount) / 100;
-
         for (Car car : cars) {
             car.gas(gas);
         }
-    }void brake(int amount) {
-        double brake = ((double) amount) / 100;
+    }
 
+    void brake(int amount) {
+        double brake = ((double) amount) / 100;
         for (Car car : cars) {
             car.brake(brake);
         }
     }
+
+    void startCars() {
+        for (Car car : cars) {
+            car.startEngine();
+        }
+    }
+
+    void stopCars() {
+        for (Car car : cars) {
+            car.stopEngine();
+        }
+    }
+    void turnLeft() {
+        for (Car car : cars) {
+            car.turnLeft();
+        }
+    }
+    void turnRight() {
+        for (Car car : cars) {
+            car.turnRight();
+        }
+
+    }
+    public void turboOn() {
+        saab.setTurboOn();
+
+    }
+    public void turboOff() {
+        saab.setTurboOff();
+    }
+
 }

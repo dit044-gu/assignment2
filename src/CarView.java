@@ -71,14 +71,14 @@ public class CarView extends JFrame {
 
         this.add(gasPanel);
 
-        controlPanel.setLayout(new GridLayout(2,4));
+        controlPanel.setLayout(new GridLayout(4,2));
 
-        controlPanel.add(gasButton, 0);
-        controlPanel.add(turboOnButton, 1);
-        controlPanel.add(brakeButton, 2);
-        controlPanel.add(turboOffButton, 3);
-        controlPanel.add(leftButton, 4);
-        controlPanel.add(rightButton, 5);
+        controlPanel.add(gasButton);
+        controlPanel.add(turboOnButton);
+        controlPanel.add(brakeButton);
+        controlPanel.add(turboOffButton);
+        controlPanel.add(leftButton);
+        controlPanel.add(rightButton);
         controlPanel.setPreferredSize(new Dimension((X/2)+4, 200));
         this.add(controlPanel);
         controlPanel.setBackground(Color.CYAN);
@@ -88,6 +88,7 @@ public class CarView extends JFrame {
         startButton.setForeground(Color.green);
         startButton.setPreferredSize(new Dimension(X/5-15,200));
         this.add(startButton);
+
 
         stopButton.setBackground(Color.red);
         stopButton.setForeground(Color.black);
@@ -102,8 +103,23 @@ public class CarView extends JFrame {
         brakeButton.addActionListener(e -> {
             carC.brake(gasAmount);
         });
-        turboOnButton.addActionListener( e-> {
-            carC.saab.setTurboOn();
+        startButton.addActionListener(e -> {
+            carC.startCars();
+        });
+        stopButton.addActionListener(e -> {
+            carC.stopCars();
+        });
+        leftButton.addActionListener(e -> {
+            carC.turnLeft();
+        });
+        rightButton.addActionListener(e -> {
+            carC.turnRight();
+        });
+        turboOnButton.addActionListener(e -> {
+            carC.turboOn();
+        });
+        turboOffButton.addActionListener(e -> {
+            carC.turboOff();
         });
 
         // Make the panel layout more compact
