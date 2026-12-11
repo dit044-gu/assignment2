@@ -1,6 +1,4 @@
-
 import java.util.ArrayList;
-import java.util.List;
 
 /*
  * This class represents the Controller part in the MVC pattern.
@@ -11,9 +9,15 @@ import java.util.List;
 
 public class CarController implements CarControlListener {
     private final ArrayList<Car> cars;
+    private CarObserver observer;
+    public void setObserver(CarObserver observer) {
+        this.observer = observer;
+    }
     public CarController(ArrayList<Car> cars) {
         this.cars = cars;
     }
+
+
     @Override
     public void onGas(int amount) {
         double gas = ((double) amount) / 100;
@@ -82,6 +86,24 @@ public class CarController implements CarControlListener {
             }
         }
 
+    }
+    @Override
+    public void onAddCar() {
+        if (cars.size() < 10) {
+            Car car = CarFactory.createRandomCar();
+            car.addObserver(observer);
+            cars.add(car);
+            observer.update();
+        }
+    }
+
+    @Override
+    public void onRemoveCar() {
+        if (!cars.isEmpty()) {
+            Car car = cars.removeLast();
+            car.removeObserver(observer);
+            observer.update();
+        }
     }
 
 }

@@ -114,6 +114,18 @@ public abstract class Car implements Moveable, CarObservable {
         notifyObservers();
     }
 
+    public void bounceOffWalls(int maxX, int maxY) {
+        int px = (int) Math.round(x);
+        int py = (int) Math.round(y);
+        if (px > maxX || py > maxY || px < 0 || py < 0) {
+            stopEngine();
+            turnLeft();
+            turnLeft();
+            setPosition(Math.clamp(px, 0, maxX), Math.clamp(py, 0, maxY));
+            startEngine();
+        }
+    }
+
     // Movement (moveable interface)
     @Override
     public void move() {

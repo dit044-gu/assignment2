@@ -13,6 +13,8 @@ import javax.swing.*;
 
 public class DrawPanel extends JPanel implements CarObserver {
     private final ArrayList<Car> cars;
+    private int car_width = Config.CAR_WIDTH;
+    private int car_height = Config.CAR_HEIGHT;
 
     // Initializes the panel and reads the images
     private final Map<String, BufferedImage> images = new HashMap<>();
@@ -41,7 +43,7 @@ public class DrawPanel extends JPanel implements CarObserver {
         for (Car car : cars) {
             int x = (int) Math.round(car.getX());
             int y = (int) Math.round(car.getY());
-            g.drawImage(images.get(car.getModelName()), x, y, 200, 150, null);
+            g.drawImage(images.get(car.getModelName()), x, y, car_width, car_height, null);
         } // see javadoc for more info on the parameters
     }
 
