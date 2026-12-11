@@ -1,45 +1,42 @@
-import java.awt.*;
+import java.awt.Dimension;
+import java.awt.Color;
+import java.awt.Graphics;
 import java.awt.image.BufferedImage;
-import java.io.IOException;
-import javax.imageio.ImageIO;
-import javax.swing.*;
+import javax.swing.JPanel;
+import java.util.List;
 
-// This panel represents the animated part of the view with the car images.
+/**
+ * View: draws whatever cars the model currently has. It is told about changes by the
+ * model (Observer pattern) and keeps no positions of its own.
+ */
+public class DrawPanel extends JPanel implements SimulationObserver {
+    private final SpriteLoader sprites;
+    private List<Drawable> cars = List.of();
 
-public class DrawPanel extends JPanel {
-    // Just a single image, TODO: Generalize
-    BufferedImage volvoImage;
-    // To keep track of a single car's position
-    Point volvoPoint = new Point();
-
-    // TODO: Make this general for all cars
-    void moveit(int x, int y) {
-        volvoPoint.x = x;
-        volvoPoint.y = y;
-    }
-
-    // Initializes the panel and reads the images
-    public DrawPanel(int x, int y) {
+    public DrawPanel(int width, int height, SpriteLoader sprites) {
+        this.sprites = sprites;
         this.setDoubleBuffered(true);
-        this.setPreferredSize(new Dimension(x, y));
+        this.setPreferredSize(new Dimension(width, height));
         this.setBackground(Color.green);
-        // Print an error message in case file is not found with a try/catch block
-        try {
-            // You can remove the "pics" part if running outside of IntelliJ and
-            // everything is in the same folder.
-            // volvoImage = ImageIO.read(new File("Volvo240.jpg"));
-            volvoImage = ImageIO.read(DrawPanel.class.getResourceAsStream("pics/Volvo240.jpg"));
-        } catch (IOException ex)
-        {
-            ex.printStackTrace();
-        }
     }
 
-    // This method is called each time the panel updates/refreshes/repaints itself
-    // TODO: Change to suit your needs.
+    @Override
+    public void update(List<Drawable> cars) {
+        this.cars = cars;
+        repaint();
+    }
+
+    // Called by Swing each time the panel repaints itself
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        g.drawImage(volvoImage, volvoPoint.x, volvoPoint.y, null); // see javadoc for more info on the parameters
+
+        for (Drawable car : cars) {
+            BufferedImage image = sprites.imageFor(car.getModelName());
+            int x = (int) Math.round(car.getX());
+            // the model's y axis points up, the screen's points down
+            int y = getHeight() - image.getHeight() - (int) Math.round(car.getY());
+            g.drawImage(image, x, y, null);
+        }
     }
 }
