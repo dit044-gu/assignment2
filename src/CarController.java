@@ -1,130 +1,51 @@
-import javax.swing.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.util.ArrayList;
-
-/*
- * This class represents the Controller part in the MVC pattern.
- * Its responsibilities are to listen to the View and responds in an appropriate manner by
- * modifying the model state and the updating the view.
+/**
+ * Controller: translates what the user asked for (the view's units, 0-100 %)
+ * into calls on the model (0.0-1.0). It holds no state and no rules.
  */
+public class CarController implements CarCommands {
+    private final Simulation simulation;
 
-public class CarController {
-    // The delay (ms) corresponds to 20 updates/second (hz)
-    private final int delay = 50;
-    Saab95 saab;
-    // The timer is started with a listener (see below) that executes the statements
-    // each step between delays.
-    private Timer timer = new Timer(delay, new TimerListener());
-
-    // The frame that represents this instance View of the MVC pattern
-    CarView frame;
-
-    // TODO A list of cars, modify if needed
-    ArrayList<Car> cars = new ArrayList<>();
-
-    public void startTimer() {
-
-        this.timer.start();
+    public CarController(Simulation simulation) {
+        this.simulation = simulation;
     }
 
-    /* Each step, the TimerListener moves all cars in the list and tells the
-     * view to update its images. TODO Change this method to your needs.
-     */
-    private class TimerListener implements ActionListener {
-        public void actionPerformed(ActionEvent e) {
-
-            for (int i = 0; i < cars.size(); i++) {
-                Car car = cars.get(i);
-                {
-
-                    int x = (int) Math.round(car.getX());
-                    int y = (int) Math.round(car.getY());
-                    if (car.getDirection() == Direction.SOUTH && car.getY() <= 30) {
-                        car.stopEngine();
-                        car.turnLeft();
-                        car.turnLeft();
-                        car.startEngine();
-
-                    }
-                    if (car.getDirection() == Direction.NORTH && car.getY() >= 700) {
-
-                        car.stopEngine();
-                        car.turnLeft();
-                        car.turnLeft();
-                        car.startEngine();
-
-                    }
-                    if (car.getDirection() == Direction.WEST && car.getX() <= 0) {
-                        car.stopEngine();
-                        car.turnLeft();
-                        car.turnLeft();
-                        car.startEngine();
-                    }
-
-                    if (car.getDirection() == Direction.EAST && car.getX() >= 700) {
-                        car.stopEngine();
-                        car.turnLeft();
-                        car.turnLeft();
-                        car.startEngine();
-                    }
-
-                    car.move();
-                    frame.drawPanel.moveit(i, x, 560 - y);
-                    // repaint() calls the paintComponent method of the panel
-                    frame.drawPanel.revalidate();
-                    frame.drawPanel.repaint();
-                }
-
-            }
-        }
-
-
+    @Override
+    public void gas(int percent) {
+        simulation.gas(percent / 100.0);
     }
 
-    void gas(int amount) {
-        // TODO adapt to your needs
-        double gas = ((double) amount) / 100;
-        for (Car car : cars) {
-            car.gas(gas);
-        }
+    @Override
+    public void brake(int percent) {
+        simulation.brake(percent / 100.0);
     }
 
-    void brake(int amount) {
-        double brake = ((double) amount) / 100;
-        for (Car car : cars) {
-            car.brake(brake);
-        }
+    @Override
+    public void turnLeft() {
+        simulation.turnLeft();
     }
 
-    void startCars() {
-        for (Car car : cars) {
-            car.startEngine();
-        }
+    @Override
+    public void turnRight() {
+        simulation.turnRight();
     }
 
-    void stopCars() {
-        for (Car car : cars) {
-            car.stopEngine();
-        }
-    }
-    void turnLeft() {
-        for (Car car : cars) {
-            car.turnLeft();
-        }
-    }
-    void turnRight() {
-        for (Car car : cars) {
-            car.turnRight();
-        }
-
-    }
+    @Override
     public void turboOn() {
-        saab.setTurboOn();
-
+        simulation.turboOn();
     }
+
+    @Override
     public void turboOff() {
-        saab.setTurboOff();
+        simulation.turboOff();
     }
 
+    @Override
+    public void startAll() {
+        simulation.startAll();
+    }
+
+    @Override
+    public void stopAll() {
+        simulation.stopAll();
+    }
 }

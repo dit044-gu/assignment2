@@ -1,6 +1,6 @@
 import java.awt.*;
 
-public abstract class Car implements Movable {
+public abstract class Car implements Movable, Drawable {
 
     private int nrDoors;
     private double enginePower;
@@ -79,48 +79,12 @@ public abstract class Car implements Movable {
 
     @Override
     public void turnLeft() {
-
-        switch (direction) {
-
-            case NORTH:
-                direction = Direction.WEST;
-                break;
-
-            case WEST:
-                direction = Direction.SOUTH;
-                break;
-
-            case SOUTH:
-                direction = Direction.EAST;
-                break;
-
-            case EAST:
-                direction = Direction.NORTH;
-                break;
-        }
+        direction = direction.left();
     }
 
     @Override
     public void turnRight() {
-
-        switch (direction) {
-
-            case NORTH:
-                direction = Direction.EAST;
-                break;
-
-            case EAST:
-                direction = Direction.SOUTH;
-                break;
-
-            case SOUTH:
-                direction = Direction.WEST;
-                break;
-
-            case WEST:
-                direction = Direction.NORTH;
-                break;
-        }
+        direction = direction.right();
     }
 
     protected abstract double speedFactor();
@@ -173,10 +137,8 @@ public abstract class Car implements Movable {
         return direction;
     }
 
-    public void setx(double x){
-        this.x =x;
-    }
-    public void sety(double y){
-        this.y =y;
+    public void setPosition(double x, double y) {
+        this.x = x;
+        this.y = y;
     }
 }

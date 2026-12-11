@@ -1,48 +1,39 @@
 import javax.swing.*;
-import javax.swing.event.ChangeEvent;
-import javax.swing.event.ChangeListener;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 /**
- * This class represents the full view of the MVC pattern of your car simulator.
- * It initializes with being center on the screen and attaching its controller in its state.
- * It communicates with the Controller by calling its methods when an action fires in
- * its components.
- * TODO: Write more actionListeners and wire the rest of the buttons
- **/
-
+ * View: the window with the buttons. It knows the commands it may call
+ * (CarCommands) and the panel it shows, but no controller, no model and no car classes.
+ */
 public class CarView extends JFrame {
     public static final int X = 800;
     public static final int Y = 800;
 
-    // The controller member
-    CarController carC;
+    private final CarCommands commands;
+    private final DrawPanel drawPanel;
 
-    DrawPanel drawPanel = new DrawPanel(X, Y-240);
+    private final JPanel controlPanel = new JPanel();
 
-    JPanel controlPanel = new JPanel();
+    private final JPanel gasPanel = new JPanel();
+    private JSpinner gasSpinner;
 
-    JPanel gasPanel = new JPanel();
-    JSpinner gasSpinner;
+    private int gasAmount = 50;
+    private final JLabel gasLabel = new JLabel("Amount of gas");
 
-    int gasAmount = 50;
-    JLabel gasLabel = new JLabel("Amount of gas");
+    private final JButton gasButton = new JButton("Gas");
+    private final JButton brakeButton = new JButton("Brake");
+    private final JButton leftButton = new JButton("← Turn left ←");
+    private final JButton rightButton = new JButton("→ Turn right →");
+    private final JButton turboOnButton = new JButton("Saab Turbo on");
+    private final JButton turboOffButton = new JButton("Saab Turbo off");
 
-    JButton gasButton = new JButton("Gas");
-    JButton brakeButton = new JButton("Brake");
-    JButton leftButton = new JButton("← Turn left ←");
-    JButton rightButton = new JButton("→ Turn right →");
-    JButton turboOnButton = new JButton("Saab Turbo on");
-    JButton turboOffButton = new JButton("Saab Turbo off");
-
-    JButton startButton = new JButton("Start all cars");
-    JButton stopButton = new JButton("Stop all cars");
+    private final JButton startButton = new JButton("Start all cars");
+    private final JButton stopButton = new JButton("Stop all cars");
 
     // Constructor
-    public CarView(String framename, CarController cc) {
-        this.carC = cc;
+    public CarView(String framename, CarCommands commands, DrawPanel drawPanel) {
+        this.commands = commands;
+        this.drawPanel = drawPanel;
         initComponents(framename);
     }
 
@@ -95,31 +86,30 @@ public class CarView extends JFrame {
         stopButton.setPreferredSize(new Dimension(X/5-15,200));
         this.add(stopButton);
 
-        // This actionListener is for the gas button only
-        // TODO: Create more for each component as necessary
+        // The listeners only forward the user's request
         gasButton.addActionListener(e -> {
-            carC.gas(gasAmount);
+            commands.gas(gasAmount);
         });
         brakeButton.addActionListener(e -> {
-            carC.brake(gasAmount);
+            commands.brake(gasAmount);
         });
         startButton.addActionListener(e -> {
-            carC.startCars();
+            commands.startAll();
         });
         stopButton.addActionListener(e -> {
-            carC.stopCars();
+            commands.stopAll();
         });
         leftButton.addActionListener(e -> {
-            carC.turnLeft();
+            commands.turnLeft();
         });
         rightButton.addActionListener(e -> {
-            carC.turnRight();
+            commands.turnRight();
         });
         turboOnButton.addActionListener(e -> {
-            carC.turboOn();
+            commands.turboOn();
         });
         turboOffButton.addActionListener(e -> {
-            carC.turboOff();
+            commands.turboOff();
         });
 
         // Make the panel layout more compact
